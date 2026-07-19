@@ -33,7 +33,7 @@ _load_env()
 import crypto_signal_bot as bot
 from payments import SubscriberStore
 
-TOK = os.environ.get("TELEGRAM_TOKEN", "")
+TOK = os.environ.get("TELEGRAM_TOKEN", "").strip()
 ADMIN_IDS = [int(x) for x in os.environ.get("ADMIN_IDS", "8131589581").split(",") if x.strip()]
 
 # Numero Mobile Money affiche (EDITABLE)
@@ -159,9 +159,8 @@ def poll_loop():
     print("[bot] ecoute des commandes...")
     while True:
         try:
-            data = urllib.parse.urlencode({"offset": offset, "timeout": 15}).encode()
-            req = urllib.request.Request(f"{API}/getUpdates", data=data,
-                                         headers={"User-Agent": "Mozilla/5.0"})
+            url = f"{API}/getUpdates?offset={offset}&timeout=15"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 upd = json.loads(r.read().decode())
             for u in upd.get("result", []):
