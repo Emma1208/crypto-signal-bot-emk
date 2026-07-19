@@ -1,0 +1,10 @@
+# Secrets et donnees runtime - JAMAIS commiter
+.env
+subscribers.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
