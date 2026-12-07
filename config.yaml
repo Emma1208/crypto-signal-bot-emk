@@ -1,0 +1,46 @@
+# Crypto Signal Bot - Configuration
+# Copy to config.local.yaml and fill in your secrets
+
+telegram:
+  bot_token: ""           # @BotFather token
+  admin_chat_id: 0        # Your Telegram user ID (for admin commands)
+
+exchange:
+  name: "binance"         # binance, bybit, okx, etc.
+  api_key: ""             # Read-only API key
+  api_secret: ""          # Read-only API secret
+  testnet: false          # Use testnet for testing
+
+mobile_money:
+  provider: "orange"      # orange, mpesa, airtel
+  merchant_id: ""
+  api_key: ""
+  api_secret: ""
+  callback_url: ""        # Public HTTPS URL for payment callbacks
+  currency: "CDF"         # CDF, XAF, USD
+  sandbox: true
+
+database:
+  path: "data/bot.db"     # SQLite file
+
+signals:
+  symbols:
+    - "BTCUSDT"
+    - "ETHUSDT"
+    - "SOLUSDT"
+    - "BNBUSDT"
+    - "XRPUSDT"
+  timeframes:
+    - "15m"
+    - "1h"
+    - "4h"
+  check_interval_seconds: 300  # 5 minutes
+
+subscription:
+  free_trial_days: 3
+  monthly_price_cdf: 50000   # 50,000 CDF/month
+  yearly_price_cdf: 500000   # 500,000 CDF/year
+
+logging:
+  level: "INFO"
+  file: "logs/bot.log"
